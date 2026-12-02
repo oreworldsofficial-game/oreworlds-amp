@@ -4,6 +4,6 @@
         "Port": 29472,
         "Ref": "ApplicationPort1",
         "Name": "Game Port",
-        "Description": "The port players join on (TCP; Online > Join takes <address>:<port>)"
+        "Description": "The port players connect on (TCP; Online > Connect to server takes <address>:<port>)"
     }
 ]
