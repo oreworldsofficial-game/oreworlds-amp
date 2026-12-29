@@ -2075,6 +2075,27 @@
         }
     },
     {
+        "DisplayName": "Ore amount",
+        "Category": "Oreworlds:public",
+        "Subcategory": "New planet:landscape:3",
+        "Description": "How much ore every spot of every field holds on a new planet, on every world: how long miners dig before a field runs out. x5 unless changed, as the New game page. x1 is the old amount. (A saved game keeps its own; to top up a saved game once, add -FGOreTopUp=5 to the extra arguments.)",
+        "Keywords": "resources,ore,richness",
+        "FieldName": "OreAmount",
+        "InputType": "enum",
+        "IsFlagArgument": false,
+        "ParamFieldName": "OreAmount",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "preset",
+        "EnumValues": {
+            "preset": "From the preset (x5)",
+            "x1": "x1 (old)",
+            "x2.5": "x2.5",
+            "x5": "x5",
+            "x8": "x8",
+            "x12": "x12"
+        }
+    },
+    {
         "DisplayName": "Build zip path",
         "Category": "Oreworlds:public",
         "Subcategory": "Updates:system_update:4",
@@ -2087,5 +2108,53 @@
         "IncludeInCommandLine": false,
         "DefaultValue": "/home/amp/oreworlds/oreworlds_linux_server.zip",
         "EnumValues": {}
+    },
+    {
+        "DisplayName": "Install from",
+        "Category": "Oreworlds:public",
+        "Subcategory": "Updates:system_update:4",
+        "Description": "Where Update gets the server: Steam (the free Oreworlds Dedicated Server app, downloaded anonymously with steamcmd: no Steam account or copy of the game needed) or a server zip put on this machine (Build zip path)",
+        "Keywords": "update,steam,steamcmd,zip",
+        "FieldName": "InstallFrom",
+        "InputType": "enum",
+        "IsFlagArgument": false,
+        "ParamFieldName": "InstallFrom",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "zip",
+        "EnumValues": {
+            "steam": "Steam (steamcmd)",
+            "zip": "A server zip (Build zip path)"
+        }
+    },
+    {
+        "DisplayName": "Steam server app ID",
+        "Category": "Oreworlds:public",
+        "Subcategory": "Updates:system_update:4",
+        "Description": "The Oreworlds Dedicated Server's own Steam app ID, 6011660 (not the game's 5983080), used with Install from Steam",
+        "Keywords": "update,steam,appid",
+        "FieldName": "ServerAppId",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "ServerAppId",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "6011660",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Steam branch",
+        "Category": "Oreworlds:public",
+        "Subcategory": "Updates:system_update:4",
+        "Description": "Which server build Steam gives: Experimental (the game's experimental beta; the only server build on Steam so far) or Stable (the default branch, for the store's game). It must match the players' game: different versions are refused",
+        "Keywords": "update,steam,branch,beta,experimental",
+        "FieldName": "SteamBranch",
+        "InputType": "enum",
+        "IsFlagArgument": false,
+        "ParamFieldName": "SteamBranch",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "experimental",
+        "EnumValues": {
+            "public": "Stable",
+            "experimental": "Experimental"
+        }
     }
 ]

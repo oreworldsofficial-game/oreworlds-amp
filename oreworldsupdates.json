@@ -1,10 +1,31 @@
 [
     {
+        "UpdateStageName": "Download the Oreworlds Dedicated Server from Steam (steamcmd, anonymous)",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "{{ServerAppId}}",
+        "UpdateSourceArgs": "5983080",
+        "UpdateSourceVersion": "{{SteamBranch}}",
+        "UpdateSourceConditionSetting": "InstallFrom",
+        "UpdateSourceConditionValue": "steam",
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "Unpack the Oreworlds server build (the zip at Build zip path)",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"mkdir -p \\\"{{$FullBaseDir}}\\\" && python3 -m zipfile -e \\\"{{BuildZip}}\\\" \\\"{{$FullBaseDir}}\\\" && chmod +x \\\"{{$FullBaseDir}}Oreworlds/Binaries/Linux/FactoryGame-Linux-Shipping\\\" \\\"{{$FullBaseDir}}start_server.sh\\\" \\\"{{$FullBaseDir}}FactoryGame.sh\\\"\"",
+        "UpdateSourceArgs": "-c \"mkdir -p \\\"{{$FullBaseDir}}\\\" && python3 -m zipfile -e \\\"{{BuildZip}}\\\" \\\"{{$FullBaseDir}}\\\"\"",
+        "UpdateSourceConditionSetting": "InstallFrom",
+        "UpdateSourceConditionValue": "zip",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Mark the server's programs executable",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"chmod +x \\\"{{$FullBaseDir}}Oreworlds/Binaries/Linux/Oreworlds-Linux-Shipping\\\" \\\"{{$FullBaseDir}}start_server.sh\\\" \\\"{{$FullBaseDir}}Oreworlds.sh\\\"\"",
         "SkipOnFailure": false
     }
 ]
